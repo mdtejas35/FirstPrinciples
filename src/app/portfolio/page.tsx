@@ -6,6 +6,7 @@ import BreakdownSection from "@/components/BreakdownSection";
 import HeroArt from "@/components/HeroArt";
 import GlobalLadder from "@/components/GlobalLadder";
 import LockedValue from "@/components/LockedValue";
+import PortfolioGate from "@/components/PortfolioGate";
 import { assetClass, directIndirect, activePassive, geography, totals, meta, inrShort } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
+    <PortfolioGate>
     <div className="mx-auto flex max-w-[1400px]">
       <Sidebar />
 
@@ -121,5 +123,6 @@ export default function PortfolioPage() {
         </div>
       </main>
     </div>
+    </PortfolioGate>
   );
 }
