@@ -7,6 +7,7 @@ const KEY = "fpm-subscribed";
 
 type Ctx = {
   subscribed: boolean;
+  hydrated: boolean; // false until localStorage has been read on the client
   modalOpen: boolean;
   openModal: () => void;
   closeModal: () => void;
@@ -23,12 +24,14 @@ export function useNewsletter() {
 
 export function NewsletterProvider({ children }: { children: ReactNode }) {
   const [subscribed, setSubscribed] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
     try {
       if (localStorage.getItem(KEY) === "1") setSubscribed(true);
     } catch {}
+    setHydrated(true);
   }, []);
 
   const markSubscribed = () => {
@@ -42,6 +45,7 @@ export function NewsletterProvider({ children }: { children: ReactNode }) {
     <NewsletterCtx.Provider
       value={{
         subscribed,
+        hydrated,
         modalOpen,
         openModal: () => setModalOpen(true),
         closeModal: () => setModalOpen(false),

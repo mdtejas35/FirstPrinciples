@@ -13,7 +13,17 @@ const previewPoints = [
 // Hard gate: nothing in `children` (the real portfolio page) renders or
 // ships to the client until the reader has subscribed.
 export default function PortfolioGate({ children }: { children: ReactNode }) {
-  const { subscribed } = useNewsletter();
+  const { subscribed, hydrated } = useNewsletter();
+
+  // Until localStorage has been read, render a neutral placeholder so returning
+  // subscribers never see the gate flash before their unlock is detected.
+  if (!hydrated) {
+    return (
+      <div className="grid min-h-[60vh] place-items-center">
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-border border-t-accent" />
+      </div>
+    );
+  }
 
   if (subscribed) return <>{children}</>;
 

@@ -32,9 +32,9 @@ const guides = [
   },
 ];
 
-const stats = [
+const stats: { label: string; value: string; rupee?: boolean; live?: boolean; sub?: string }[] = [
   { label: "Tracking my market portfolio", value: inrShort(totals.netWorth).replace("₹", ""), rupee: true, live: true },
-  { label: "Target global equity", value: "40%" },
+  { label: "Target equity allocation", value: "85%", sub: "60% India · 40% global" },
   { label: "Investment horizon", value: "10+ yrs" },
 ];
 
@@ -123,6 +123,7 @@ export default function Home() {
                   {s.live && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />}
                   {s.label}
                 </p>
+                {s.sub && <p className="tabular mt-0.5 text-[11px] text-fg-subtle">{s.sub}</p>}
               </div>
             ))}
           </div>

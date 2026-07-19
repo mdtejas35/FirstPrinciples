@@ -8,18 +8,21 @@ const beliefs = [
   {
     n: "01",
     title: "Risk is missing your goals",
+    g: ["#10b981", "#06b6d4"],
     body: "Not a red year. Real risk is a portfolio that quietly fails to grow enough to fund your life.",
     icon: <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4l3 3" />,
   },
   {
     n: "02",
     title: "Inflation is the enemy",
+    g: ["#f59e0b", "#f43f5e"],
     body: "Volatility is uncomfortable. Losing to inflation is fatal. I optimise against the second one.",
     icon: <path d="M3 17l6-6 4 4 8-8M14 7h7v7" />,
   },
   {
     n: "03",
     title: "Equity, globally",
+    g: ["#0ea5e9", "#6366f1"],
     body: "~100% equity, spread across the world. Domestic and global stocks smooth each other better than bonds do.",
     icon: (
       <>
@@ -31,12 +34,14 @@ const beliefs = [
   {
     n: "04",
     title: "Evidence over emotion",
+    g: ["#8b5cf6", "#0ea5e9"],
     body: "Decades of research — not tips, trends, or gut feel — decide how every rupee is allocated.",
     icon: <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" />,
   },
   {
     n: "05",
     title: "10+ year horizon",
+    g: ["#14b8a6", "#10b981"],
     body: "Compounding needs time. Every equity decision here assumes a decade or more of patience.",
     icon: (
       <>
@@ -48,6 +53,7 @@ const beliefs = [
   {
     n: "06",
     title: "Shown, not sold",
+    g: ["#d946ef", "#8b5cf6"],
     body: "My real portfolio is public — every allocation, every reason. Not advice; a working example to learn from.",
     icon: (
       <>
@@ -76,6 +82,17 @@ function Card({ b, delay }: { b: (typeof beliefs)[number]; delay: number }) {
       className="rise group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))] hover:shadow-[var(--shadow-lg)]"
       style={{ animationDelay: `${delay}ms` }}
     >
+      {/* static gradient art — unique per card */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl transition-opacity duration-300 group-hover:opacity-90"
+        style={{ background: `radial-gradient(closest-side, ${b.g[0]}, transparent)`, opacity: 0.3 }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-8 -top-6 h-20 w-20 rounded-full blur-2xl"
+        style={{ background: `radial-gradient(closest-side, ${b.g[1]}, transparent)`, opacity: 0.22 }}
+      />
       {/* cursor spotlight */}
       <div
         aria-hidden
@@ -95,8 +112,11 @@ function Card({ b, delay }: { b: (typeof beliefs)[number]; delay: number }) {
       </span>
 
       <div className="relative">
-        <span className="inline-grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface-2/70 text-fg-muted backdrop-blur-sm transition-colors duration-300 group-hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border))] group-hover:text-accent-fg">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <span
+          className="inline-grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface-2/70 backdrop-blur-sm transition-colors duration-300"
+          style={{ color: b.g[0], borderColor: `color-mix(in srgb, ${b.g[0]} 30%, var(--border))` }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
             {b.icon}
           </svg>
         </span>

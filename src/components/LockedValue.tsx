@@ -12,7 +12,13 @@ export default function LockedValue({
   children: ReactNode;
   className?: string;
 }) {
-  const { subscribed, openModal } = useNewsletter();
+  const { subscribed, hydrated, openModal } = useNewsletter();
+
+  // Reserve layout space but show nothing until we know the subscribe state,
+  // so subscribed visitors don't see a blur → reveal flash.
+  if (!hydrated) {
+    return <span className={`tabular invisible ${className}`}>{children}</span>;
+  }
 
   if (subscribed) {
     return <span className={`tabular ${className}`}>{children}</span>;
