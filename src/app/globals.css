@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Toggle dark mode via a .dark class on <html> (set by DarkModeToggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f8f8f9;
+  --border: #e8e8ec;
+  --border-strong: #d9d9e0;
+  --fg: #18181b;
+  --fg-muted: #6b7280;
+  --fg-subtle: #9ca3af;
+  --accent: #10b981;
+  --accent-fg: #047857;
+  --accent-soft: #ecfdf5;
+  --pos: #16a34a;
+  --neg: #e11d48;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 8px 24px rgb(16 24 40 / 0.08);
+}
+
+.dark {
+  --bg: #09090b;
+  --bg-subtle: #09090b;
+  --surface: #131316;
+  --surface-2: #18181b;
+  --border: #26262b;
+  --border-strong: #34343a;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --accent: #34d399;
+  --accent-fg: #6ee7b7;
+  --accent-soft: #052e23;
+  --pos: #4ade80;
+  --neg: #fb7185;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Numbers, tickers, currency read as tabular monospace */
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle entrance for sections */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: riseIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Slow-shifting gradient text for hero keywords */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-text {
+  background: linear-gradient(90deg, #10b981, #0ea5e9, #8b5cf6, #10b981);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 7s ease infinite;
+}
+
+/* Slow drifting glow blobs */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, 18px) scale(1.06); }
+}
+.drift { animation: drift 9s ease-in-out infinite; }
+.drift-slow { animation: drift 13s ease-in-out infinite reverse; }
+
+/* Soft pulse for "live" dots */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .gradient-text, .drift, .drift-slow, .pulse-dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
