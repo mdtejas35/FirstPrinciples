@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import DarkModeToggle from "./DarkModeToggle";
+import Logo from "./Logo";
 import { useNewsletter } from "./Newsletter";
 import { site } from "@/lib/site";
 
@@ -10,7 +11,7 @@ import { site } from "@/lib/site";
 const links = [
   { href: "/", label: "Home", mobileHidden: true },
   { href: "/portfolio", label: "My Portfolio", mobileLabel: "Portfolio" },
-  { href: "/learn", label: "Learn" },
+  { href: "/learn", label: "Learn", badge: "Soon" },
   { href: "/tools", label: "Tools" },
 ];
 
@@ -22,11 +23,7 @@ export default function TopBar() {
     <header className="sticky top-0 z-30 border-b border-border bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-white">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" />
-            </svg>
-          </span>
+          <Logo size={32} />
           <span className="truncate">
             <span className="font-semibold tracking-tight text-fg">{site.name}</span>
             <span className="ml-1.5 hidden text-xs text-fg-subtle sm:inline">{site.byline}</span>
@@ -46,14 +43,24 @@ export default function TopBar() {
                   : "text-fg-muted hover:bg-surface-2 hover:text-fg"
               }`}
             >
-              {l.mobileLabel ? (
-                <>
-                  <span className="sm:hidden">{l.mobileLabel}</span>
-                  <span className="hidden sm:inline">{l.label}</span>
-                </>
-              ) : (
-                l.label
-              )}
+              <span className="inline-flex items-center gap-1.5">
+                {l.mobileLabel ? (
+                  <>
+                    <span className="sm:hidden">{l.mobileLabel}</span>
+                    <span className="hidden sm:inline">{l.label}</span>
+                  </>
+                ) : (
+                  l.label
+                )}
+                {l.badge && (
+                  <>
+                    <span className="h-1.5 w-1.5 rounded-full bg-fg-subtle sm:hidden" />
+                    <span className="hidden rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none text-fg-subtle sm:inline">
+                      {l.badge}
+                    </span>
+                  </>
+                )}
+              </span>
             </Link>
           ))}
         </nav>

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { totals, meta, assetClass, inrShort } from "@/lib/portfolio";
+import { totals, assetClass, inrShort } from "@/lib/portfolio";
 import { NewsletterForm } from "@/components/Newsletter";
 import Principles from "@/components/Principles";
-import AllocationBars from "@/components/AllocationBars";
+import PortfolioOrbit from "@/components/PortfolioOrbit";
 
 const guides = [
   {
@@ -32,7 +32,7 @@ const guides = [
 ];
 
 const stats = [
-  { label: "Tracking my market portfolio", value: inrShort(totals.netWorth), live: true },
+  { label: "Tracking my market portfolio", value: inrShort(totals.netWorth).replace("₹", ""), rupee: true, live: true },
   { label: "Target global equity", value: "40%" },
   { label: "Investment horizon", value: "10+ yrs" },
 ];
@@ -110,7 +110,10 @@ export default function Home() {
                 key={s.label}
                 className="rounded-2xl border border-border bg-[color-mix(in_srgb,var(--surface)_75%,transparent)] px-4 py-4 shadow-[var(--shadow)] backdrop-blur-sm"
               >
-                <p className="tabular text-2xl font-bold text-fg">{s.value}</p>
+                <p className="tabular inline-flex items-baseline gap-0.5 text-2xl font-bold text-fg">
+                  {s.rupee && <span className="text-base font-semibold text-fg-muted">₹</span>}
+                  {s.value}
+                </p>
                 <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-medium text-fg-muted">
                   {s.live && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />}
                   {s.label}
@@ -143,68 +146,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ Skin in the game — portfolio lead-in ============ */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-6 py-12">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-[var(--shadow-lg)]">
-            {/* ambient glow + grid texture */}
-            <div
-              aria-hidden
-              className="drift-slow pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full opacity-40 blur-3xl"
-              style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent)" }}
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage: "radial-gradient(var(--border-strong) 1px, transparent 1px)",
-                backgroundSize: "22px 22px",
-                WebkitMaskImage: "radial-gradient(ellipse 60% 80% at 0% 50%, black, transparent)",
-                maskImage: "radial-gradient(ellipse 60% 80% at 0% 50%, black, transparent)",
-                opacity: 0.4,
-              }}
-            />
+      {/* ============ Portfolio lead-in — the proof ============ */}
+      <section className="relative overflow-hidden border-y border-border">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--bg)), var(--bg) 60%)" }}
+        />
+        <div
+          aria-hidden
+          className="drift pointer-events-none absolute -left-24 top-1/2 -z-10 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 35%, transparent), transparent)" }}
+        />
+        <div
+          aria-hidden
+          className="drift-slow pointer-events-none absolute -right-16 top-0 -z-10 h-80 w-80 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(closest-side, color-mix(in srgb, #0ea5e9 35%, transparent), transparent)" }}
+        />
 
-            <div className="relative grid items-center gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
-              {/* Narrative */}
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent-fg">Skin in the game</p>
-                <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-fg sm:text-4xl">
-                  I don&apos;t just write it.
-                  <br />
-                  <span className="gradient-text">I run my money on it.</span>
-                </h2>
-                <p className="mt-4 max-w-md leading-7 text-fg-muted">
-                  My entire portfolio is public on this site — every holding, every target weight, and the
-                  reasoning behind each decision. Watch the framework work in real time, gaps and all.
-                </p>
+        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+            {/* Narrative */}
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent-fg shadow-[var(--shadow)]">
+                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
+                Live, not hypothetical
+              </p>
+              <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-fg sm:text-5xl">
+                The framework,
+                <br />
+                <span className="gradient-text">funded with my own money.</span>
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-7 text-fg-muted">
+                Every holding, every target weight, every gap I still need to close — public, and updated as
+                the real portfolio changes. Not a model. Not a backtest. Mine.
+              </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <Link
-                    href="/portfolio"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[var(--shadow-lg)] transition-all hover:-translate-y-0.5 hover:opacity-95"
-                  >
-                    Explore the portfolio
-                    <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                  </Link>
-                  <span className="tabular inline-flex items-baseline gap-1 text-sm text-fg-muted">
-                    <span className="pulse-dot mr-1 inline-block h-1.5 w-1.5 self-center rounded-full bg-accent" />
-                    <span className="text-lg font-bold text-fg">{inrShort(totals.netWorth)}</span>
-                    tracked live
-                  </span>
-                </div>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/portfolio"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-lg)] transition-all hover:-translate-y-0.5 hover:opacity-95"
+                >
+                  Explore the full portfolio
+                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
               </div>
+            </div>
 
-              {/* Live allocation preview */}
-              <div className="rounded-2xl border border-border bg-[color-mix(in_srgb,var(--surface)_80%,transparent)] p-5 shadow-[var(--shadow)] backdrop-blur-sm sm:p-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <p className="text-sm font-semibold text-fg">Asset allocation — now vs target</p>
-                  <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs text-fg-subtle">
-                    {meta.asOf}
-                  </span>
-                </div>
-                <AllocationBars slices={assetClass.slices} />
-              </div>
+            {/* Abstract allocation orbit */}
+            <div className="relative rounded-3xl border border-border bg-[color-mix(in_srgb,var(--surface)_78%,transparent)] p-4 shadow-[var(--shadow-lg)] backdrop-blur-sm sm:p-6">
+              <PortfolioOrbit slices={assetClass.slices} netWorth={totals.netWorth} />
             </div>
           </div>
         </div>
