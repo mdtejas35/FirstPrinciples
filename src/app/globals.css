@@ -118,6 +118,13 @@ body {
 .drift { animation: drift 9s ease-in-out infinite; }
 .drift-slow { animation: drift 13s ease-in-out infinite reverse; }
 
+/* Gentle vertical float for layered cards */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-7px) rotate(var(--tilt, 0deg)); }
+}
+.float-soft { animation: floatSoft 6s ease-in-out infinite; }
+
 /* Soft pulse for "live" dots */
 @keyframes pulseDot {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -126,6 +133,6 @@ body {
 .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .gradient-text, .drift, .drift-slow, .pulse-dot { animation: none; }
+  .rise, .gradient-text, .drift, .drift-slow, .pulse-dot, .float-soft { animation: none; }
   html { scroll-behavior: auto; }
 }

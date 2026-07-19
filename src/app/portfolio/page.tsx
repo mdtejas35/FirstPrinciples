@@ -5,6 +5,7 @@ import MobileNav from "@/components/MobileNav";
 import BreakdownSection from "@/components/BreakdownSection";
 import HeroArt from "@/components/HeroArt";
 import GlobalLadder from "@/components/GlobalLadder";
+import LockedValue from "@/components/LockedValue";
 import { assetClass, directIndirect, activePassive, geography, totals, meta, inrShort } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
@@ -82,10 +83,10 @@ export default function PortfolioPage() {
                       </svg>
                       Net worth
                     </span>
-                    <span className="tabular inline-flex items-baseline gap-0.5 text-xl font-bold text-fg">
+                    <LockedValue className="inline-flex items-baseline gap-0.5 text-xl font-bold text-fg">
                       <span className="text-sm font-semibold text-fg-muted">₹</span>
                       {inrShort(totals.netWorth).replace("₹", "")}
-                    </span>
+                    </LockedValue>
                   </div>
                   <p className="mt-1 text-right text-[11px] text-fg-subtle">Tracking my market portfolio</p>
                 </div>

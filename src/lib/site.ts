@@ -4,10 +4,8 @@ export const site = {
   byline: "by Tejas",
   tagline: "Money decisions from first principles — evidence over emotion.",
   email: "tejasdevaprasad@gmail.com",
-  // Paste your Kit (ConvertKit) form action URL here once the account exists,
-  // e.g. "https://app.kit.com/forms/1234567/subscriptions".
-  // Until then, forms accept emails and unlock content locally (nothing is sent).
-  kitFormUrl: "",
+  // Kit (ConvertKit) form endpoint — derived from the embed script uid b5b444b501.
+  kitFormUrl: "https://app.kit.com/forms/9700331/subscriptions",
 };
 
 export const disclaimer =

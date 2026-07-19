@@ -2,7 +2,8 @@ import Link from "next/link";
 import { totals, assetClass, inrShort } from "@/lib/portfolio";
 import { NewsletterForm } from "@/components/Newsletter";
 import Principles from "@/components/Principles";
-import PortfolioOrbit from "@/components/PortfolioOrbit";
+import AllocationStack from "@/components/AllocationStack";
+import LockedValue from "@/components/LockedValue";
 
 const guides = [
   {
@@ -110,10 +111,14 @@ export default function Home() {
                 key={s.label}
                 className="rounded-2xl border border-border bg-[color-mix(in_srgb,var(--surface)_75%,transparent)] px-4 py-4 shadow-[var(--shadow)] backdrop-blur-sm"
               >
-                <p className="tabular inline-flex items-baseline gap-0.5 text-2xl font-bold text-fg">
-                  {s.rupee && <span className="text-base font-semibold text-fg-muted">₹</span>}
-                  {s.value}
-                </p>
+                {s.rupee ? (
+                  <LockedValue className="inline-flex items-baseline gap-0.5 text-2xl font-bold text-fg">
+                    <span className="text-base font-semibold text-fg-muted">₹</span>
+                    {s.value}
+                  </LockedValue>
+                ) : (
+                  <p className="tabular text-2xl font-bold text-fg">{s.value}</p>
+                )}
                 <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-medium text-fg-muted">
                   {s.live && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />}
                   {s.label}
@@ -178,8 +183,8 @@ export default function Home() {
                 <span className="gradient-text">funded with my own money.</span>
               </h2>
               <p className="mt-5 max-w-md text-lg leading-7 text-fg-muted">
-                Every holding, every target weight, every gap I still need to close — public, and updated as
-                the real portfolio changes. Not a model. Not a backtest. Mine.
+                Every holding, every target weight, every gap I still need to close — updated as the real
+                portfolio changes. Not a model. Not a backtest. Mine.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -193,9 +198,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Abstract allocation orbit */}
-            <div className="relative rounded-3xl border border-border bg-[color-mix(in_srgb,var(--surface)_78%,transparent)] p-4 shadow-[var(--shadow-lg)] backdrop-blur-sm sm:p-6">
-              <PortfolioOrbit slices={assetClass.slices} netWorth={totals.netWorth} />
+            {/* Abstract allocation stack */}
+            <div className="relative overflow-visible">
+              <AllocationStack slices={assetClass.slices} />
             </div>
           </div>
         </div>

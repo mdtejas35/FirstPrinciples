@@ -66,15 +66,6 @@ export default function TopBar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`mailto:${site.email}`}
-            aria-label="Contact me"
-            className="hidden h-9 w-9 place-items-center rounded-lg border border-border bg-surface text-fg-muted transition-colors hover:text-fg sm:grid"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 6L22 7" />
-            </svg>
-          </a>
           <button
             onClick={openModal}
             className="rounded-lg bg-accent px-2.5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:px-3"
