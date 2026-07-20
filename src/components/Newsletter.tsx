@@ -68,12 +68,12 @@ export function NewsletterForm({
   const { markSubscribed } = useNewsletter();
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "done" | "invalid" | "error">("idle");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!/.+@.+\..+/.test(email)) {
-      setState("error");
+      setState("invalid");
       return;
     }
     setState("busy");
@@ -82,16 +82,26 @@ export function NewsletterForm({
         const body = new FormData();
         body.append("email_address", email);
         if (note) body.append("fields[note]", note);
-        await fetch(site.kitFormUrl, { method: "POST", body, mode: "no-cors" });
+        // Mirror Kit's own client: these fields matter for the submission to
+        // be accepted, and a normal (non "no-cors") request is required so we
+        // can actually read whether it succeeded instead of guessing.
+        body.append("referrer", document.referrer);
+        body.append("host", document.location.href);
+        body.append("search", document.location.search);
+        body.append("ckjs_version", "6");
+
+        const res = await fetch(site.kitFormUrl, {
+          method: "POST",
+          body,
+          headers: { Accept: "application/json" },
+        });
+        if (!res.ok) throw new Error(`Kit responded with ${res.status}`);
       }
       markSubscribed();
       setState("done");
       onDone?.();
     } catch {
-      // Even if the network call fails, don't block the reader.
-      markSubscribed();
-      setState("done");
-      onDone?.();
+      setState("error");
     }
   }
 
@@ -129,7 +139,10 @@ export function NewsletterForm({
       >
         {state === "busy" ? "Subscribing…" : "Subscribe free"}
       </button>
-      {state === "error" && <p className="text-xs text-neg">Please enter a valid email.</p>}
+      {state === "invalid" && <p className="text-xs text-neg">Please enter a valid email.</p>}
+      {state === "error" && (
+        <p className="text-xs text-neg">Something went wrong sending that — please try again in a moment.</p>
+      )}
       <p className="text-xs text-fg-subtle">Occasional emails on evidence-based investing. No spam, unsubscribe anytime.</p>
     </form>
   );
